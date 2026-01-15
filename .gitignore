@@ -1,0 +1,72 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+
+# AssetStore tools
+[Aa]ssets/AssetStoreTools/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.unityproj
+*.sln.iml
+*.editorconfig
+*.vsconfig
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Unity crash reports
+sysinfo.txt
+
+# Addressables cache
+[Aa]ssets/AddressableAssetsData/*/*.bin*
+
+# Gradle / Android
+.gradle/
+**/Assets/Plugins/Android/.gradle/
+**/Assets/Plugins/Android/**/build/
+
+# IL2CPP
+**/Il2CppOutputProject/
+
+# Temporary auto-generated files
+*.tmp
+*.bak
+*.swp
+*.orig
+
+# Unity meta cache files
+*.pidb.meta
+*.pdb.meta
+
+# Unity package manager
+**/Packages/packages-lock.json
+
+# Rider plugin
+**/.idea/.idea*
+
+# JetBrains specific
+*.sln.DotSettings.user
+
+# Crashlytics generated
+crashlytics-build.properties
+
+# Unity Cloud Build
+*.unitypackage
