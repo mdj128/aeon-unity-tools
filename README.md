@@ -40,6 +40,12 @@ Python scripts for Blender that convert AI-generated high-poly meshes (e.g. Trip
   - **`QUAD_MODE`** — Quadriflow retopo instead of triangle decimation, for cleaner topology when the asset needs editing or deforming.
 
   All options are constants in the config block at the top of the script. See [hp_to_lp_v2_improvements.md](hp_to_lp_v2_improvements.md) for an in-depth writeup of the feedback that drove v2, each change, and the measured results.
+- `hp_to_lp_pbr_bake.py`: Full PBR pipeline for sources that are already a clean surface (no voxel remesh), targeting Unity URP. Developed on a ~5M-tri Tripo mine entrance → 46k tris.
+  - **Decimate-only** — strips old UVs/materials/custom normals so the collapse isn't pinned to old seams, then decimates straight to the budget (keeps sharp carved detail and the silhouette).
+  - **Validated chart UVs** — clusters faces by smoothed normal direction, ABF-unwraps each chart, and splits any chart with flips, self-overlap or heavy compression; after packing it rasterises the layout at texture resolution and repeats until there are zero overlapping texels.
+  - **Measured multi-cage bake** — measures high-vs-low surface deviation to size the cage and ray distance, bakes at several cage sizes and keeps, per texel, the smallest cage that gave a front-facing hit (one big cage folds into crevices and inverts normals there).
+  - **Full map set** — 4K tangent Normal (OpenGL), BaseColor, Roughness, Metallic, AO, plus a URP `MetallicSmoothness` (metal in R, smoothness in A), saved as external PNGs. Color/roughness/metallic come from an emission re-route on a throw-away proxy with copied materials, so the original is never touched; constant channels are filled rather than baked.
+  - **Unity export + verification** — builds a Principled material, exports `SM_<name>.fbx` (Y-up, MikkTSpace tangents), hides the source, then writes `report.txt` (tri count, UV overlap/coverage, per-map artifact counts) and side-by-side Cycles renders of original vs optimized with a PSNR figure.
 
 ## Notes
 - Most scripts are “drop-in”: add the component to a GameObject and tweak inspector fields.
